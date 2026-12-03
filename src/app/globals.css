@@ -1,0 +1,1014 @@
+@import "tailwindcss";
+
+/* =====================================================
+   TYPE SYSTEM — 2 fonts only
+   Plus Jakarta Sans → headings, UI labels, buttons
+   Inter             → body copy, numbers, data, codes
+   ===================================================== */
+@theme {
+	--font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+	--font-body: var(--font-inter), system-ui, sans-serif;
+	--font-mono: var(--font-inter), system-ui, sans-serif;
+
+	--color-abyss: #071521;
+	--color-navy-dark: #0b1e2e;
+	--color-navy: #12304a;
+	--color-gold: #c79a4b;
+	--color-gold-hover: #b58a3e;
+	--color-gold-light: #e5c378;
+	--color-cream: #faf7f2;
+	--color-cream-deep: #f5f0e8;
+	--color-text-secondary: #5a7a8e;
+	--color-text-muted: #5a7a8e;
+}
+
+:root {
+	/* Brand Primitives */
+	--abyss: #071521;
+	--navy: #12304a;
+	--navy-dark: #0b1e2e;
+	--navy-mid: #0b1e2e;
+	--gold-accent: #c79a4b;
+	--gold-light: #e5c378;
+
+	/* Light Palette */
+	--cream: #faf7f2;
+	--cream-deep: #f5f0e8;
+	--cream-border: #e8dfd0;
+	--off-white: #ffffff;
+
+	/* Surface Tokens */
+	--ice-blue: #eaf2f4;
+	--soft-grey: #f4f6f7;
+
+	/* Text & Surface Tokens */
+	--text-heading: #12304a;
+	--text-body: #5a7a8e;
+	--text-muted: #5a7a8e;
+	--text-light: #5a7a8e;
+
+	/* Floating Card Shadows */
+	--float-shadow:
+		0 8px 40px -8px rgba(18, 48, 74, 0.12),
+		0 2px 12px -2px rgba(18, 48, 74, 0.08);
+	--float-shadow-hover:
+		0 20px 60px -12px rgba(18, 48, 74, 0.18),
+		0 4px 20px -4px rgba(18, 48, 74, 0.12);
+	--gold-shadow: 0 4px 24px -4px rgba(199, 154, 75, 0.25);
+	--gold-shadow-hover: 0 8px 36px -4px rgba(199, 154, 75, 0.4);
+}
+
+html {
+	background-color: var(--cream);
+	scrollbar-width: none;
+}
+
+/* ─── Lenis Luxury Smooth Scroll Rules ─── */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+	overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+	pointer-events: none;
+}
+
+body {
+	background-color: var(--cream);
+	color: var(--text-body);
+	font-family: var(--font-plus-jakarta), sans-serif;
+	min-height: 100vh;
+	overflow-x: clip;
+}
+
+p {
+	font-family: var(--font-inter), sans-serif;
+}
+
+/* Numbers / stats — Inter, tabular, refined weight (no ultra-black) */
+.stat-num,
+.font-mono {
+	font-family: var(--font-inter), sans-serif !important;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.02em;
+}
+.stat-num {
+	font-weight: 700 !important;
+}
+.font-mono {
+	letter-spacing: 0;
+}
+
+.font-serif-logo {
+	font-family: var(--font-plus-jakarta), sans-serif;
+}
+
+/* =====================================================
+   SERVICES — scroll-reveal cards
+   ===================================================== */
+.service-card {
+	background: linear-gradient(
+		160deg,
+		rgba(255, 255, 255, 0.06) 0%,
+		rgba(255, 255, 255, 0.02) 100%
+	);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 28px;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	transition:
+		border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		background-color 0.35s ease;
+}
+.service-card:hover {
+	border-color: rgba(255, 255, 255, 0.22);
+	box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
+/* =====================================================
+   GLOBAL TYPOGRAPHY TOKENS
+   ===================================================== */
+
+.heading-section {
+	font-family: var(--font-plus-jakarta), sans-serif;
+	font-weight: 700;
+	font-size: 36px;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+	color: var(--navy);
+}
+
+.heading-section-light {
+	font-family: var(--font-plus-jakarta), sans-serif;
+	font-weight: 700;
+	font-size: 36px;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+	color: #ffffff;
+}
+
+@media (max-width: 640px) {
+	.heading-section,
+	.heading-section-light {
+		font-size: 26px;
+	}
+}
+
+.btn-text {
+	font-family: var(--font-plus-jakarta), sans-serif;
+	font-weight: 600;
+}
+
+.carousel-title {
+	font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
+/* =====================================================
+   SECTION PILL BADGE
+   ===================================================== */
+.section-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 18px;
+	border-radius: 9999px;
+	background: rgba(18, 48, 74, 0.06);
+	border: 1.5px solid rgba(18, 48, 74, 0.15);
+	font-family: var(--font-plus-jakarta), sans-serif;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--navy);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.section-pill-light {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 18px;
+	border-radius: 9999px;
+	background: rgba(255, 255, 255, 0.12);
+	border: 1.5px solid rgba(255, 255, 255, 0.25);
+	font-family: var(--font-plus-jakarta), sans-serif;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: rgba(255, 255, 255, 0.9);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* =====================================================
+   HEXAGONAL SHAPES
+   ===================================================== */
+.hexagon {
+	clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+.hexagon-outline {
+	clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+	background: transparent;
+	position: relative;
+}
+
+/* Hexagonal CTA button using border trick */
+.hex-cta {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 14px 32px;
+	background: var(--gold-accent);
+	clip-path: polygon(
+		8px 0%,
+		calc(100% - 8px) 0%,
+		100% 50%,
+		calc(100% - 8px) 100%,
+		8px 100%,
+		0% 50%
+	);
+	color: white;
+	font-weight: 700;
+	font-size: 14px;
+	letter-spacing: 0.02em;
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		background-color 0.25s ease,
+		box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	cursor: pointer;
+	box-shadow: var(--gold-shadow);
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+.hex-cta:hover {
+	background: #b58a3e;
+	box-shadow: var(--gold-shadow-hover);
+	transform: translateY(-2px) translateZ(0);
+}
+
+.hex-cta:active {
+	transform: translateY(0) scale(0.985);
+	transition-duration: 0.12s;
+}
+
+.hex-cta-outline {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 13px 30px;
+	background: transparent;
+	clip-path: polygon(
+		8px 0%,
+		calc(100% - 8px) 0%,
+		100% 50%,
+		calc(100% - 8px) 100%,
+		8px 100%,
+		0% 50%
+	);
+	color: var(--navy);
+	font-weight: 700;
+	font-size: 14px;
+	letter-spacing: 0.02em;
+	border: none;
+	outline: 2px solid var(--navy);
+	outline-offset: -2px;
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		background-color 0.25s ease;
+	cursor: pointer;
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+.hex-cta-outline:hover {
+	background: rgba(18, 48, 74, 0.06);
+	transform: translateY(-2px) translateZ(0);
+}
+
+.hex-cta-outline:active {
+	transform: translateY(0) scale(0.985);
+	transition-duration: 0.12s;
+}
+
+/* =====================================================
+   FLOATING CARD STYLES
+   ===================================================== */
+
+/* Main floating card — outlined, blurred drop shadow */
+.float-card {
+	background: rgba(255, 255, 255, 0.92);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1.5px solid rgba(18, 48, 74, 0.1);
+	border-radius: 24px;
+	box-shadow: var(--float-shadow);
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.25s ease;
+}
+
+.float-card:hover {
+	box-shadow: var(--float-shadow-hover);
+	transform: translateY(-4px) translateZ(0);
+	border-color: rgba(199, 154, 75, 0.35);
+}
+
+/* Product floating card — opaque cream */
+.product-float-card {
+	background: #ffffff;
+	border: 1.5px solid rgba(18, 48, 74, 0.08);
+	border-radius: 20px;
+	box-shadow:
+		0 4px 24px -4px rgba(18, 48, 74, 0.1),
+		0 1px 8px -1px rgba(18, 48, 74, 0.06);
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	transition:
+		transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.25s ease;
+}
+
+.product-float-card:hover {
+	box-shadow:
+		0 12px 40px -8px rgba(18, 48, 74, 0.16),
+		0 2px 12px -2px rgba(199, 154, 75, 0.15);
+	transform: translateY(-3px) translateZ(0);
+	border-color: rgba(199, 154, 75, 0.35);
+}
+
+/* Navy dark glass card (for dark sections) */
+.glass-card-dark {
+	background: rgba(18, 48, 74, 0.7);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 20px;
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	transition:
+		transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.25s ease,
+		box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-dark:hover {
+	border-color: rgba(199, 154, 75, 0.4);
+	box-shadow:
+		0 12px 40px rgba(0, 0, 0, 0.3),
+		0 0 20px rgba(199, 154, 75, 0.1);
+	transform: translateY(-3px) translateZ(0);
+}
+
+/* =====================================================
+   GRADIENT TEXT UTILITIES
+   ===================================================== */
+
+.gold-gradient-text {
+	background: linear-gradient(135deg, #c79a4b 0%, #e5c378 50%, #c79a4b 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.navy-gradient-text {
+	background: linear-gradient(135deg, #12304a 0%, #0b1e2e 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* =====================================================
+   BUTTON STYLES
+   ===================================================== */
+
+.gold-btn {
+	background-color: var(--gold-accent);
+	color: #ffffff !important;
+	font-weight: 600;
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		background-color 0.25s ease,
+		box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	box-shadow: var(--gold-shadow);
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+.gold-btn:hover {
+	background-color: #b58a3e;
+	color: #ffffff !important;
+	box-shadow: var(--gold-shadow-hover);
+	transform: translateY(-2px) translateZ(0);
+}
+
+.gold-btn:active {
+	transform: translateY(0) scale(0.985);
+	transition-duration: 0.12s;
+}
+
+.navy-btn {
+	background-color: var(--navy);
+	color: #ffffff !important;
+	font-weight: 600;
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		background-color 0.25s ease,
+		box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	box-shadow: 0 4px 15px rgba(18, 48, 74, 0.25);
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+.navy-btn:hover {
+	background-color: var(--navy-dark);
+	color: #ffffff !important;
+	box-shadow: 0 8px 24px rgba(18, 48, 74, 0.35);
+	transform: translateY(-2px) translateZ(0);
+}
+
+.navy-btn:active {
+	transform: translateY(0) scale(0.985);
+	transition-duration: 0.12s;
+}
+
+/* =====================================================
+   PILL/BADGE STYLES
+   ===================================================== */
+
+.gold-pill {
+	border: 1.5px solid rgba(199, 154, 75, 0.4);
+	background: rgba(199, 154, 75, 0.08);
+	color: var(--gold-accent);
+	font-weight: 600;
+}
+
+.navy-pill {
+	background-color: var(--navy);
+	color: #ffffff;
+}
+
+.cream-pill {
+	background: var(--cream-deep);
+	border: 1.5px solid var(--cream-border);
+	color: var(--text-body);
+}
+
+/* =====================================================
+   SCROLLBAR STYLES — Distinctive Ruskin Chemipharm Brand
+   Warm Gold (#C79A4B), Floating Pill & Transparent Track
+   ===================================================== */
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+/* ─── 1. Native Viewport Scrollbar (Zero Gutter Box: Hidden natively, handled by FloatingScrollbar) ─── */
+html,
+body {
+	scrollbar-width: none !important;
+	-ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+	background: transparent !important;
+}
+
+/* ─── Ultra-Minimal Horizontal Scrollbar (.minimal-scrollbar) ─── */
+.minimal-scrollbar {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(199, 154, 75, 0.4) transparent;
+}
+
+.minimal-scrollbar::-webkit-scrollbar {
+	height: 3px;
+	width: 3px;
+	background: transparent;
+}
+
+.minimal-scrollbar::-webkit-scrollbar-track {
+	background: rgba(18, 48, 74, 0.05);
+	border-radius: 9999px;
+	margin: 0 4px;
+}
+
+.minimal-scrollbar::-webkit-scrollbar-thumb {
+	background-color: rgba(199, 154, 75, 0.45);
+	border-radius: 9999px;
+	transition: background-color 0.2s ease;
+}
+
+.minimal-scrollbar::-webkit-scrollbar-thumb:hover {
+	background-color: #c79a4b;
+}
+
+.minimal-scrollbar::-webkit-scrollbar-button {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+}
+
+/* ─── 2. Popups, Modals, Search Results & Dropdown Wells (.custom-scrollbar) ─── */
+.custom-scrollbar {
+	overflow-y: auto;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+	width: 4px;
+	height: 4px;
+	background: transparent !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track-piece {
+	background: transparent !important;
+	background-color: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+	background-color: #c79a4b;
+	border-radius: 9999px;
+	transition: background-color 0.2s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+	background-color: #b58a3e;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:active {
+	background-color: #966e28;
+}
+
+.custom-scrollbar::-webkit-scrollbar-button {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar-corner {
+	background: transparent !important;
+	background-color: transparent !important;
+}
+
+/* Dark containers track inside custom-scrollbar — completely transparent */
+.bg-\[\#0B1E2E\] .custom-scrollbar::-webkit-scrollbar-track,
+.bg-\[\#071521\] .custom-scrollbar::-webkit-scrollbar-track,
+.bg-\[\#12304A\] .custom-scrollbar::-webkit-scrollbar-track {
+	background: transparent !important;
+	background-color: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+/* ─── 3. Dark Sections Thumb Accent ─── */
+.bg-\[\#0B1E2E\]::-webkit-scrollbar-thumb,
+.bg-\[\#071521\]::-webkit-scrollbar-thumb,
+.bg-\[\#12304A\]::-webkit-scrollbar-thumb {
+	background-color: #c79a4b;
+}
+
+/* ─── 4. Firefox & Standards Support (Zero Track Color) ─── */
+@supports (-moz-appearance: none) {
+	html,
+	body {
+		scrollbar-color: #c79a4b transparent;
+		scrollbar-width: thin;
+	}
+	* {
+		scrollbar-color: #c79a4b transparent;
+	}
+	.custom-scrollbar {
+		scrollbar-width: thin;
+		scrollbar-color: #c79a4b transparent;
+	}
+}
+
+/* =====================================================
+   PERFORMANCE & GPU SCROLL OPTIMIZATIONS
+   ===================================================== */
+html {
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.transform-gpu,
+.gpu-smooth {
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+
+/* Off-thread GPU compositor floating animations (auto-paused by browser when offscreen) */
+@keyframes float-soft {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(0, -6px, 0);
+	}
+}
+
+@keyframes float-soft-reverse {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(0, 6px, 0);
+	}
+}
+
+.animate-float-soft {
+	animation: float-soft 4.2s ease-in-out infinite;
+	will-change: transform;
+}
+
+.animate-float-soft-reverse {
+	animation: float-soft-reverse 4.8s ease-in-out infinite;
+	will-change: transform;
+}
+
+@keyframes float-gentle-slow {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(0, -7px, 0);
+	}
+}
+
+@keyframes hex-rotate-float {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(0, -5px, 0) rotate(10deg);
+	}
+}
+
+@keyframes float-tilt-1 {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(0, -8px, 0) rotate(1.5deg);
+	}
+}
+
+@keyframes float-tilt-2 {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(0, 6px, 0) rotate(-1.5deg);
+	}
+}
+
+.animate-float-gentle-slow {
+	animation: float-gentle-slow 8s ease-in-out infinite;
+	will-change: transform;
+}
+
+.animate-hex-rotate-float {
+	animation: hex-rotate-float 6s ease-in-out infinite;
+	will-change: transform;
+}
+
+.animate-float-tilt-1 {
+	animation: float-tilt-1 9s ease-in-out infinite;
+	will-change: transform;
+}
+
+.animate-float-tilt-2 {
+	animation: float-tilt-2 11s ease-in-out infinite;
+	will-change: transform;
+}
+
+@keyframes float-hex-drift-1 {
+	0%, 100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(4px, -6px, 0) rotate(1.5deg);
+	}
+}
+
+@keyframes float-hex-drift-2 {
+	0%, 100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(-5px, 5px, 0) rotate(-2deg);
+	}
+}
+
+.animate-float-hex-1 {
+	animation: float-hex-drift-1 13s ease-in-out infinite;
+	will-change: transform;
+}
+
+.animate-float-hex-2 {
+	animation: float-hex-drift-2 16s ease-in-out infinite;
+	will-change: transform;
+}
+
+/* Subtle micro-interaction utilities */
+.hover-lift {
+	transition:
+		transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+.hover-lift:hover {
+	transform: translateY(-3px) translateZ(0);
+}
+
+.gpu-smooth {
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+.contain-layout {
+	contain: layout style;
+}
+
+.contain-section {
+	contain: layout style;
+}
+
+/* =====================================================
+   WORLD MAP PINS
+   ===================================================== */
+.map-pin {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background: var(--gold-accent);
+	border-radius: 50%;
+	border: 2px solid white;
+	box-shadow:
+		0 0 0 4px rgba(199, 154, 75, 0.3),
+		0 2px 8px rgba(0, 0, 0, 0.3);
+	animation: pin-pulse 2.5s ease-in-out infinite;
+	cursor: pointer;
+	z-index: 2;
+}
+
+.map-pin::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 22px;
+	height: 22px;
+	background: rgba(199, 154, 75, 0.25);
+	border-radius: 50%;
+	animation: pin-ripple 2.5s ease-in-out infinite;
+}
+
+@keyframes pin-pulse {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.15);
+	}
+}
+
+@keyframes pin-ripple {
+	0% {
+		transform: translate(-50%, -50%) scale(0.5);
+		opacity: 1;
+	}
+	100% {
+		transform: translate(-50%, -50%) scale(2.2);
+		opacity: 0;
+	}
+}
+
+/* =====================================================
+   INFOGRAPHIC STATS
+   ===================================================== */
+.infographic-ring {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.infographic-ring svg {
+	transform: rotate(-90deg);
+}
+
+.stat-card-cream {
+	background: #ffffff;
+	border: 1.5px solid rgba(18, 48, 74, 0.08);
+	border-radius: 20px;
+	box-shadow: 0 4px 24px -4px rgba(18, 48, 74, 0.1);
+	transition: all 0.3s ease;
+	padding: 24px;
+}
+
+.stat-card-cream:hover {
+	box-shadow: 0 12px 40px -8px rgba(18, 48, 74, 0.15);
+	transform: translateY(-4px);
+	border-color: rgba(199, 154, 75, 0.3);
+}
+
+/* =====================================================
+   SECTION BACKGROUND VARIANTS
+   ===================================================== */
+.bg-cream {
+	background-color: var(--cream);
+}
+.bg-cream-deep {
+	background-color: var(--cream-deep);
+}
+.bg-navy {
+	background-color: var(--navy);
+}
+.bg-navy-dark {
+	background-color: var(--navy-dark);
+}
+
+/* =====================================================
+   HERO FLOATING CARD
+   ===================================================== */
+.hero-floating-card {
+	background: rgba(255, 255, 255, 0.88);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1.5px solid rgba(18, 48, 74, 0.12);
+	border-radius: 28px;
+	box-shadow:
+		0 8px 32px -8px rgba(18, 48, 74, 0.15),
+		0 32px 80px -24px rgba(18, 48, 74, 0.1),
+		inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-floating-card:hover {
+	box-shadow:
+		0 16px 48px -8px rgba(18, 48, 74, 0.2),
+		0 48px 100px -24px rgba(18, 48, 74, 0.12),
+		inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	transform: translateY(-6px);
+}
+
+/* =====================================================
+   ANIMATED GRADIENT BACKGROUNDS
+   ===================================================== */
+.hero-gradient-bg {
+	background: linear-gradient(
+		135deg,
+		#eaf2f4 0%,
+		#f5f0e8 30%,
+		#faf7f2 60%,
+		#eff6f7 100%
+	);
+}
+
+.navy-gradient-bg {
+	background: linear-gradient(135deg, #071521 0%, #0b1e2e 50%, #12304a 100%);
+}
+
+/* =====================================================
+   HEXAGON ICON CONTAINER
+   ===================================================== */
+.hex-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+	background: var(--gold-accent);
+	color: white;
+	transition: all 0.3s ease;
+}
+
+.hex-icon-outline {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+	background: var(--cream-deep);
+	border: 2px solid var(--gold-accent);
+	color: var(--gold-accent);
+	transition: all 0.3s ease;
+}
+
+.hex-icon-navy {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+	background: var(--navy);
+	color: white;
+	transition: all 0.3s ease;
+}
+
+/* Floating dots background decoration */
+.bg-dots {
+	background-image: radial-gradient(
+		circle,
+		rgba(18, 48, 74, 0.06) 1px,
+		transparent 1px
+	);
+	background-size: 28px 28px;
+}
+
+/* =====================================================
+   FOCUS RING (gold, accessible)
+   ===================================================== */
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+select:focus-visible {
+	outline: 2px solid rgba(199, 154, 75, 0.6);
+	outline-offset: 2px;
+}
+
+/* =====================================================
+   PRODUCT RANGE CARDS (floating opaque)
+   ===================================================== */
+.product-range-card {
+	background: rgba(255, 255, 255, 0.95);
+	border: 1.5px solid rgba(18, 48, 74, 0.07);
+	border-radius: 22px;
+	box-shadow:
+		0 4px 20px -4px rgba(18, 48, 74, 0.08),
+		0 1px 6px -1px rgba(18, 48, 74, 0.05);
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	transition:
+		transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.25s ease,
+		background-color 0.25s ease;
+	cursor: pointer;
+}
+
+.product-range-card:hover {
+	border-color: rgba(199, 154, 75, 0.4);
+	box-shadow:
+		0 12px 40px -8px rgba(18, 48, 74, 0.14),
+		0 2px 12px -2px rgba(199, 154, 75, 0.12);
+	transform: translateY(-4px) translateZ(0);
+	background: #ffffff;
+}
+
+/* =====================================================
+   INFINITE MARQUEE TICKER (GPU Accelerated)
+   ===================================================== */
+@keyframes marquee {
+	0% {
+		transform: translate3d(0, 0, 0);
+	}
+	100% {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+.animate-marquee {
+	animation: marquee 40s linear infinite;
+	will-change: transform;
+}
