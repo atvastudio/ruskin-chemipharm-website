@@ -180,7 +180,11 @@ export default function Footer({ onOpenCatalog }: FooterProps) {
 								<p className="text-xs text-slate-300 leading-relaxed">
 									4/A, Bhangwadi Shopping Arcade,
 									<br />
-									Kalbadevi Road, Mumbai – 400 002.
+									Opp. Madras Bhuvan Hotel,
+									<br />
+									Kalbadevi Road, Marine Lines East,
+									<br />
+									Mumbai – 400 002, Maharashtra, India.
 								</p>
 							</div>
 

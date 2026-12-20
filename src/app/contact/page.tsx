@@ -158,15 +158,16 @@ export default function ContactPage() {
 									</HexIcon>
 									<div className="space-y-1.5 min-w-0 flex-1">
 										<p className="text-xs sm:text-sm leading-relaxed font-medium text-[#12304A]">
-											4/A, Bhangwadi Shopping Arcade, Kalbadevi Road, Marine
-											Lines East, Mumbai – 400 002, Maharashtra, India.
+											4/A, Bhangwadi Shopping Arcade, Opp. Madras Bhuvan Hotel,
+											Kalbadevi Road, Marine Lines East, Mumbai – 400 002,
+											Maharashtra, India.
 										</p>
 										<div className="flex items-center gap-3 text-xs pt-1">
 											<button
 												type="button"
 												onClick={() =>
 													handleCopy(
-														"4/A, Bhangwadi Shopping Arcade, Kalbadevi Road, Mumbai – 400 002, Maharashtra, India",
+														"4/A, Bhangwadi Shopping Arcade, Opp. Madras Bhuvan Hotel, Kalbadevi Road, Marine Lines East, Mumbai – 400 002, Maharashtra, India.",
 														"address",
 													)
 												}
