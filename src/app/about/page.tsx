@@ -1263,7 +1263,7 @@ export default function AboutPage() {
                 <div className="w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[315px] p-2 sm:p-2.5 bg-[#FAF7F2] border border-[#12304A]/15 space-y-2.5">
                   <div className="aspect-[3/3.75] relative w-full overflow-hidden bg-[#071521]">
                     <Image
-                      src="/images/kiran-shah.jpg"
+                      src="/images/Kiran Shah.png"
                       alt="Kiran Premchand Shah - Founder of Ruskin Chemipharm, Est. 1984"
                       fill
                       sizes="(max-width: 768px) 100vw, 315px"
