@@ -203,18 +203,18 @@ function EventCard({
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E2E] via-transparent to-[#071521]/40" />
 
           {/* Top Badges */}
-          <div className="absolute top-4 inset-x-4 flex items-center justify-between z-10 pointer-events-none">
+          <div className="absolute top-3 inset-x-3 sm:top-4 sm:inset-x-4 flex flex-wrap items-center justify-between gap-2 z-10 pointer-events-none">
             <div
-              className="px-3.5 py-1.5 rounded-full text-[11px] font-bold text-white flex items-center gap-1.5 shadow-md pointer-events-auto border border-white/15 transition-colors duration-300"
+              className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold text-white flex items-center gap-1 sm:gap-1.5 shadow-md pointer-events-auto border border-white/15 transition-colors duration-300 max-w-full whitespace-nowrap"
               style={{ background: activeSlide.badgeColor }}
             >
-              <Calendar className="w-3.5 h-3.5" />
-              <span>{activeSlide.badge}</span>
+              <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span className="truncate">{activeSlide.badge}</span>
             </div>
 
-            <div className="px-3 py-1.5 rounded-full bg-[#071521]/95 border border-white/15 text-slate-200 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-              <MapPin className="w-3.5 h-3.5 text-[#C79A4B]" />
-              <span>{activeSlide?.location ? activeSlide.location.split(",")[0] : ""}</span>
+            <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#071521]/95 border border-white/15 text-slate-200 text-[10px] sm:text-xs font-semibold flex items-center gap-1 sm:gap-1.5 shadow-sm max-w-full min-w-0">
+              <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C79A4B] shrink-0" />
+              <span className="truncate">{activeSlide?.location ? activeSlide.location.split(",")[0] : ""}</span>
             </div>
           </div>
 

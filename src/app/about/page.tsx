@@ -398,27 +398,30 @@ interface ExecutiveMember {
 
 const LEADERSHIP_MEMBERS: ExecutiveMember[] = [
   {
-    name: "Krishna Kumar Iyer",
-    role: "GENERAL MANAGER",
+    name: "Krishnakumar Iyer",
+    role: "CHIEF EXECUTIVE OFFICER",
     tier: "senior",
+    image: "/images/krishnakumar-iyer.jpg",
     initials: "KI",
-    linkedin: "https://linkedin.com/in/krishna-kumar-iyer",
+    linkedin: "https://www.linkedin.com/in/krishnakumar-iyer-1b7a8239",
     description: "Joined in 1997 to anchor operational scalability, global principal alliances, and cross-border logistics excellence.",
   },
   {
     name: "Yash Jhaveri",
-    role: "HEAD OF MARKETING & OPERATIONS",
+    role: "CHIEF BUSINESS OFFICER",
     tier: "senior",
+    image: "/images/yash-jhaveri.jpg",
     initials: "YJ",
-    linkedin: "https://linkedin.com/in/yash-jhaveri",
+    linkedin: "https://www.linkedin.com/in/yash-jhaveri-9a64459",
     description: "Driving commercial expansion, international indenting partnerships, and strategic pipelines since 2014.",
   },
   {
     name: "Atman Ajmera",
-    role: "BUSINESS DEVELOPMENT LEAD",
+    role: "CHIEF COMMERCIAL OFFICER",
     tier: "functional",
+    image: "/images/atman-ajmera.jpg",
     initials: "AA",
-    linkedin: "https://linkedin.com/in/atman-ajmera",
+    linkedin: "https://www.linkedin.com/in/atman-ajmera-2bb672219",
     description: "Driving next-generation API sourcing programs, strategic outreach, and institutional buyer partnerships.",
   },
 ];
@@ -1260,7 +1263,7 @@ export default function AboutPage() {
                 <div className="w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[315px] p-2 sm:p-2.5 bg-[#FAF7F2] border border-[#12304A]/15 space-y-2.5">
                   <div className="aspect-[3/3.75] relative w-full overflow-hidden bg-[#071521]">
                     <Image
-                      src="/images/kiran-shah.jpg"
+                      src="/images/Kiran Shah.png"
                       alt="Kiran Premchand Shah - Founder of Ruskin Chemipharm, Est. 1984"
                       fill
                       sizes="(max-width: 768px) 100vw, 315px"
